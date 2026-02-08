@@ -1,0 +1,107 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * suanzi netlink interface - Control channel for model management
+ */
+
+#ifndef _SUANZI_NL_H
+#define _SUANZI_NL_H
+
+#include "suanzi.h"
+
+/* Netlink attributes */
+enum suanzi_nl_attr {
+	SUANZI_NL_ATTR_UNSPEC,
+	SUANZI_NL_ATTR_MODEL_ID,
+	SUANZI_NL_ATTR_MODEL_NAME,
+	SUANZI_NL_ATTR_MODEL_CONFIG,
+	SUANZI_NL_ATTR_MODEL_VERSION,
+	SUANZI_NL_ATTR_WEIGHT_DATA,
+	SUANZI_NL_ATTR_WEIGHT_SIZE,
+	SUANZI_NL_ATTR_DATA_CHANNEL_ID,
+	SUANZI_NL_ATTR_DATA_SAMPLES,
+	SUANZI_NL_ATTR_STATS_INFERENCES,
+	SUANZI_NL_ATTR_STATS_LATENCY,
+	__SUANZI_NL_ATTR_MAX,
+};
+
+#define SUANZI_NL_ATTR_MAX (__SUANZI_NL_ATTR_MAX - 1)
+
+/* Nested model config attributes (inside SUANZI_NL_ATTR_MODEL_CONFIG) */
+enum suanzi_nl_cfg_attr {
+	SUANZI_NL_CFG_ATTR_UNSPEC,
+	SUANZI_NL_CFG_ATTR_INPUT_SIZE,
+	SUANZI_NL_CFG_ATTR_OUTPUT_SIZE,
+	SUANZI_NL_CFG_ATTR_NUM_LAYERS,
+	SUANZI_NL_CFG_ATTR_LAYERS,
+	__SUANZI_NL_CFG_ATTR_MAX,
+};
+
+#define SUANZI_NL_CFG_ATTR_MAX (__SUANZI_NL_CFG_ATTR_MAX - 1)
+
+/* Nested layer attributes (inside SUANZI_NL_CFG_ATTR_LAYERS entries) */
+enum suanzi_nl_layer_attr {
+	SUANZI_NL_LAYER_ATTR_UNSPEC,
+	SUANZI_NL_LAYER_ATTR_NAME,
+	SUANZI_NL_LAYER_ATTR_TYPE,
+	SUANZI_NL_LAYER_ATTR_INPUT_SIZE,
+	SUANZI_NL_LAYER_ATTR_OUTPUT_SIZE,
+	__SUANZI_NL_LAYER_ATTR_MAX,
+};
+
+#define SUANZI_NL_LAYER_ATTR_MAX (__SUANZI_NL_LAYER_ATTR_MAX - 1)
+
+/* Nested sample attributes (inside SUANZI_NL_ATTR_DATA_SAMPLES entries) */
+enum suanzi_nl_sample_attr {
+	SUANZI_NL_SAMPLE_ATTR_UNSPEC,
+	SUANZI_NL_SAMPLE_ATTR_MODEL_ID,
+	SUANZI_NL_SAMPLE_ATTR_TIMESTAMP,
+	SUANZI_NL_SAMPLE_ATTR_SAMPLE_ID,
+	SUANZI_NL_SAMPLE_ATTR_INPUT_SIZE,
+	SUANZI_NL_SAMPLE_ATTR_OUTPUT_SIZE,
+	SUANZI_NL_SAMPLE_ATTR_INPUT,
+	SUANZI_NL_SAMPLE_ATTR_OUTPUT,
+	__SUANZI_NL_SAMPLE_ATTR_MAX,
+};
+
+#define SUANZI_NL_SAMPLE_ATTR_MAX (__SUANZI_NL_SAMPLE_ATTR_MAX - 1)
+
+/* Netlink commands */
+enum suanzi_nl_cmd {
+	SUANZI_NL_CMD_UNSPEC,
+	SUANZI_NL_CMD_MODEL_REGISTER,
+	SUANZI_NL_CMD_MODEL_UNREGISTER,
+	SUANZI_NL_CMD_MODEL_UPDATE,
+	SUANZI_NL_CMD_MODEL_QUERY,
+	SUANZI_NL_CMD_MODEL_GET_STATS,
+	SUANZI_NL_CMD_WEIGHT_LOAD,
+	SUANZI_NL_CMD_WEIGHT_UPDATE,
+	SUANZI_NL_CMD_DATA_CHANNEL_CREATE,
+	SUANZI_NL_CMD_DATA_CHANNEL_DELETE,
+	SUANZI_NL_CMD_DATA_CHANNEL_FLUSH,
+	SUANZI_NL_CMD_DATA_CHANNEL_GET_STATS,
+	SUANZI_NL_CMD_DATA_DUMP,
+	__SUANZI_NL_CMD_MAX,
+};
+
+#define SUANZI_NL_CMD_MAX (__SUANZI_NL_CMD_MAX - 1)
+
+/* Netlink multicast groups */
+enum suanzi_nl_mcgrp {
+	SUANZI_NL_MCGRP_DEFAULT,
+	SUANZI_NL_MCGRP_DATA,
+	SUANZI_NL_MCGRP_EVENTS,
+};
+
+/* Netlink configuration */
+struct suanzi_nl_config {
+	char family_name[16];
+	u16 version;
+};
+
+/* Netlink API */
+int suanzi_nl_init(const struct suanzi_nl_config *config);
+int suanzi_nl_exit(void);
+int suanzi_nl_notify_model_update(u32 model_id, u32 new_version);
+int suanzi_nl_notify_data_available(u32 channel_id, u32 num_samples);
+
+#endif /* _SUANZI_NL_H */

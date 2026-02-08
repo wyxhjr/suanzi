@@ -1,0 +1,16 @@
+{
+  "model_name": "policy_demo",
+  "model_id": 1,
+  "input_size": 4,
+  "output_size": 2,
+  "num_layers": 2,
+  "weight_count": 30,
+  "w_off": [
+    0,
+    20
+  ],
+  "b_off": [
+    16,
+    28
+  ]
+}

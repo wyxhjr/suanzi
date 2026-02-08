@@ -1,0 +1,16 @@
+{
+  "model": {
+    "id": 1,
+    "name": "cpu_pressure",
+    "input_size": 4,
+    "output_size": 1
+  },
+  "layers": [
+    {
+      "name": "fc1",
+      "type": "SUANZI_LAYER_LINEAR",
+      "input_size": 4,
+      "output_size": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": {
+    "id": 1,
+    "name": "policy_demo",
+    "input_size": 4,
+    "output_size": 2
+  },
+  "layers": [
+    {
+      "name": "fc1",
+      "type": "SUANZI_LAYER_LINEAR",
+      "input_size": 4,
+      "output_size": 4
+    },
+    {
+      "name": "fc1_relu",
+      "type": "SUANZI_LAYER_RELU",
+      "input_size": 4,
+      "output_size": 4
+    },
+    {
+      "name": "fc2",
+      "type": "SUANZI_LAYER_LINEAR",
+      "input_size": 4,
+      "output_size": 2
+    }
+  ]
+}

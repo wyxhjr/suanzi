@@ -1,0 +1,14 @@
+{
+  "model_name": "bench_update",
+  "model_id": 1,
+  "input_size": 4,
+  "output_size": 1,
+  "num_layers": 1,
+  "weight_count": 5,
+  "w_off": [
+    0
+  ],
+  "b_off": [
+    4
+  ]
+}

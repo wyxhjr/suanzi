@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Suanzi Neural Network Kernel Infrastructure
+
+menuconfig SUANZI
+	tristate "Suanzi neural network infrastructure"
+	help
+	  Suanzi is a BPF-based neural network infrastructure for
+	  high-performance in-kernel inference. It supports training-inference
+	  separation, dynamic model updates, and can be attached to various
+	  hook points like TC, XDP, kprobe, tracepoint, etc.
+
+if SUANZI
+
+config SUANZI_DEBUG
+	bool "Suanzi debug support"
+	help
+	  Enable debug output and additional checks in suanzi subsystem.
+
+config SUANZI_TEST
+	bool "Suanzi selftests"
+	help
+	  Build suanzi selftests and test framework.
+
+config SUANZI_DEFAULT_MODEL_ID
+	int "Default model ID"
+	default "1"
+	help
+	  Default model ID to use for inference.
+
+config SUANZI_MAX_LAYERS
+	int "Maximum number of layers"
+	default "16"
+	range 1 64
+
+config SUANZI_MAX_MODELS
+	int "Maximum number of models"
+	default "32"
+	range 1 256
+
+config SUANZI_ENABLE_TC
+	bool "Enable TC hooks"
+	default y
+
+config SUANZI_ENABLE_XDP
+	bool "Enable XDP hooks"
+	default y
+
+config SUANZI_ENABLE_SCHED
+	bool "Enable scheduler hooks"
+	default n
+
+config SUANZI_ENABLE_CACHE
+	bool "Enable cache hooks"
+	default n
+
+config SUANZI_ENABLE_TCP
+	bool "Enable TCP hooks"
+	default n
+
+endif # SUANZI

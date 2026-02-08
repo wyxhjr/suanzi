@@ -1,0 +1,25 @@
+{
+  "name": "simple_test_model",
+  "description": "Simple 2-layer neural network for testing",
+  "quantization_format": "Q8_8",
+  "layers": [
+    {
+      "type": "linear",
+      "input_size": 8,
+      "output_size": 16,
+      "weights_shape": [16, 8],
+      "bias_shape": [16]
+    },
+    {
+      "type": "relu",
+      "size": 16
+    },
+    {
+      "type": "linear",
+      "input_size": 16,
+      "output_size": 4,
+      "weights_shape": [4, 16],
+      "bias_shape": [4]
+    }
+  ]
+}

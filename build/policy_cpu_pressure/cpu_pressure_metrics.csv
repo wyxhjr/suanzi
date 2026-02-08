@@ -1,0 +1,4 @@
+ts,mode,psi_some,psi_full,loadavg,throttled_delta_us,nr_throttled_delta,usage_delta_ns,user_delta_ticks,system_delta_ticks,quota_us,output_q8_8,metric_source,actuation_mode,actuation_error_reason
+0.00,baseline,0.0000,0.0000,4.35,0,0,1000716,0,0,50000,0,cpuacct.usage,advisor_only,quota_write_failed
+0.20,baseline,0.0000,0.0000,4.35,0,0,200782990,0,0,50000,0,cpuacct.usage,advisor_only,quota_write_failed
+0.40,baseline,0.0000,0.0000,4.35,0,0,199940860,0,0,50000,0,cpuacct.usage,advisor_only,quota_write_failed

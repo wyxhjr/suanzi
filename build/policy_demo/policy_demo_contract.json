@@ -1,0 +1,24 @@
+{
+  "model_id": 1,
+  "model_version": 1,
+  "feature_schema_id": 223932407,
+  "opset_id": 2098081840,
+  "quant_id": 1093413085,
+  "checksum": 3986980442,
+  "dim_in": 4,
+  "dim_out": 2,
+  "dim_hidden": 4,
+  "shift": 8,
+  "bounds": {
+    "input_min_q": -32768,
+    "input_max_q": 32767,
+    "hidden_min_q": -32768,
+    "hidden_max_q": 32767,
+    "output_min_q": -32768,
+    "output_max_q": 32767,
+    "weight_min_q": -32768,
+    "weight_max_q": 32767
+  },
+  "max_linf_q": 4096,
+  "min_update_ms": 5000
+}
