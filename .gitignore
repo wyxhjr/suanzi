@@ -1,0 +1,64 @@
+# ===== eBPF / kernel build =====
+
+*.o
+*.ko
+*.cmd
+*.mod
+*.mod.c
+*.symvers
+*.order
+*.tmp
+Module.symvers
+modules.order
+vmlinux
+vmlinux.*
+.btf.*
+*.ll
+*.bc
+
+# ===== Python =====
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+# ===== ML / model artifacts =====
+
+*.npz
+*.onnx
+*.bin
+*.weights
+*.ckpt
+*.pt
+*.pth
+
+# ===== Build / generated =====
+
+build/
+build_data/
+out/
+dist/
+.cache/
+
+# ===== Logs / data dumps =====
+
+*.log
+*.csv
+*.jsonl
+
+# ===== OS / editor =====
+
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ===== Optional: compiled helpers =====
+
+ringbuf_reader
+aurora_ringbuf_reader
+
